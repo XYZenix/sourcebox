@@ -1,6 +1,5 @@
 # sourcebox
-python/opengl implementation of interloper's sourcebox
-if you want to run the program yourself and edit code, feel free to, if you dont feel like it, pre-packaged exe is in `../dist/sourcebox.exe` (PUT IT IN THE ROOT DIRECTORY OR IT WONT WORK!!! aka. same folder as `/assets`
+python/opengl implementation of interloper's sourcebox. To run the program, you need a python >3.9 install, in console you need to run the command `pip install -r requirements.txt`, then double click the main.py file.
 
 # Customization
 ## you need a python install to do these changes
@@ -18,3 +17,4 @@ you can also change the image entirely by replacing it with your own, just make 
   * added floaters and camera focus
 * v1.0
   * initial release
+
