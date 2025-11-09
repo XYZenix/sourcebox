@@ -1,0 +1,10 @@
+/venv
+/__pycache__
+/main_before_*
+/*.7z
+/notes.txt
+/assets/img/*_x.png
+/assets/img/*_old.png
+/assets/sound/*_x.wav
+/assets/sound/*_old.wav
+/assets/ref*
