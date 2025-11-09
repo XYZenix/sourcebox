@@ -16,7 +16,6 @@ locale.setlocale(locale.LC_ALL,"en-US")
 pygame.mixer.init()
 pygame.init()
 
-
 options = { # configurable options
     "menu_fps": 144, # framerate in the menu
     "cone_fps": 30, # framerate in the cone and sphere screens (works best if set to 30, 60, or 120)
@@ -32,12 +31,14 @@ options = { # configurable options
 
 # only change stuff below if you know what you're doing or something
 
+# hate
+sb_dir = os.path.abspath(os.path.dirname(__file__))
 # fonts
 fonts = {} # leave empty
 font_renders = {} # leave empty
 
 # start background music
-pygame.mixer.music.load('assets/sound/sourcebox.mp3') # full music from sourcebox vod?
+pygame.mixer.music.load(sb_dir + '/assets/sound/sourcebox.mp3') # full music from sourcebox vod?
 pygame.mixer.music.set_volume(0 if options["mute_music"] else options["music_volume"])
 pygame.mixer.music.play(-1)
 
@@ -254,7 +255,7 @@ def exit_to_menu():
     camera.pos = [0, 0, 0]
 
 def play_sound(sound,volume=options["sfx_volume"]):
-    sound = pygame.mixer.Sound(sound)
+    sound = pygame.mixer.Sound(sb_dir + '/' + sound)
     sound.set_volume(volume)
     sound.play()
 
@@ -766,12 +767,12 @@ def init():
     last_frame_time = time.time()
     
     # load both background textures and get dimensions
-    texture_manager["bg_tex"], _, _     = load_texture('assets/img/checkerboard.png')
-    texture_manager["bg_tex_alt"], _, _ = load_texture('assets/img/checkerboardmissing.png')
-    texture_manager["overlay_tex"], _, _        = load_texture('assets/img/missing_ball.png')
-    texture_manager["grid_tex"], _, _           = load_texture('assets/img/grid_winter.png' if winter else 'assets/img/grid_dark.png')
-    texture_manager["cursor_tex"], _, _         = load_texture('assets/img/cursor.png')
-    texture_manager["pull_tex"], _, _         = load_texture('assets/img/pull_sq.png')
+    texture_manager["bg_tex"], _, _     = load_texture(sb_dir + '/assets/img/checkerboard.png')
+    texture_manager["bg_tex_alt"], _, _ = load_texture(sb_dir + '/assets/img/checkerboardmissing.png')
+    texture_manager["overlay_tex"], _, _        = load_texture(sb_dir + '/assets/img/missing_ball.png')
+    texture_manager["grid_tex"], _, _           = load_texture(sb_dir + '/assets/img/grid_winter.png' if winter else sb_dir + '/assets/img/grid_dark.png')
+    texture_manager["cursor_tex"], _, _         = load_texture(sb_dir + '/assets/img/cursor.png')
+    texture_manager["pull_tex"], _, _         = load_texture(sb_dir + '/assets/img/pull_sq.png')
 
     # store initial positions
     globalvars["initial_positions"]['cube'] = list(ButtonCube.position)
